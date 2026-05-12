@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taka. — Recycling, made obvious. For Kenya.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F2EAD8;
+  --cream-deep:#E8DFC8;
+  --cream-warm:#EADFC5;
+  --ink:#1A2520;
+  --ink-soft:#3A4640;
+  --forest:#2F4A3A;
+  --forest-deep:#1F3328;
+  --terracotta:#C44D2E;
+  --terracotta-deep:#8B3618;
+  --ochre:#D89B3A;
+  --line:rgba(26,37,32,0.14);
+  --line-strong:rgba(26,37,32,0.32);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Manrope',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  font-weight:400;
+  line-height:1.55;
+  font-size:16px;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Grain overlay */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:100;
+  opacity:0.07;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Typography */
+.serif{font-family:'Fraunces',serif;font-optical-sizing:auto}
+h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:500;letter-spacing:-0.02em;line-height:1.02}
+.eyebrow{
+  font-family:'Manrope',sans-serif;
+  font-size:11px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:0.18em;
+  color:var(--terracotta);
+}
+
+/* Container */
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+
+/* Nav */
+nav{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(242,234,216,0.85);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 32px;
+  max-width:1280px;
+  margin:0 auto;
+}
+.logo{
+  font-family:'Fraunces',serif;
+  font-size:26px;
+  font-weight:600;
+  font-style:italic;
+  letter-spacing:-0.04em;
+  color:var(--ink);
+  display:flex;
+  align-items:baseline;
+  gap:2px;
+  text-decoration:none;
+}
+.logo .dot{color:var(--terracotta);font-size:32px;line-height:0}
+.nav-links{display:flex;gap:36px;align-items:center}
+.nav-links a{
+  color:var(--ink);
+  text-decoration:none;
+  font-size:14px;
+  font-weight:500;
+  position:relative;
+}
+.nav-links a:hover{color:var(--terracotta)}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:11px 20px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:600;
+  text-decoration:none;
+  transition:all .25s ease;
+  cursor:pointer;
+  border:none;
+  font-family:'Manrope',sans-serif;
+}
+.btn-primary{
+  background:var(--ink);
+  color:var(--cream);
+}
+.btn-primary:hover{background:var(--terracotta);transform:translateY(-1px)}
+.btn-outline{
+  background:transparent;
+  color:var(--ink);
+  border:1px solid var(--ink);
+}
+.btn-outline:hover{background:var(--ink);color:var(--cream)}
+.btn .arrow{transition:transform .25s ease}
+.btn:hover .arrow{transform:translateX(3px)}
+
+/* Hero */
+.hero{
+  padding:80px 0 120px;
+  position:relative;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.15fr 1fr;
+  gap:80px;
+  align-items:center;
+}
+.hero-left{position:relative;z-index:2}
+.hero-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:32px;
+  padding:7px 14px;
+  border:1px solid var(--line-strong);
+  border-radius:999px;
+  background:rgba(255,255,255,0.3);
+}
+.hero-eyebrow .pulse{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--terracotta);
+  box-shadow:0 0 0 0 rgba(196,77,46,0.5);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(196,77,46,0.5)}
+  70%{box-shadow:0 0 0 8px rgba(196,77,46,0)}
+  100%{box-shadow:0 0 0 0 rgba(196,77,46,0)}
+}
+.hero h1{
+  font-size:clamp(48px,7vw,96px);
+  font-weight:400;
+  margin-bottom:28px;
+}
+.hero h1 .italic{font-style:italic;color:var(--terracotta);font-weight:300}
+.hero h1 .underline{
+  position:relative;
+  display:inline-block;
+}
+.hero h1 .underline::after{
+  content:'';
+  position:absolute;
+  left:0;right:0;
+  bottom:0.08em;
+  height:0.12em;
+  background:var(--ochre);
+  z-index:-1;
+  opacity:0.45;
+}
+.hero p.lede{
+  font-size:19px;
+  line-height:1.55;
+  color:var(--ink-soft);
+  max-width:520px;
+  margin-bottom:40px;
+}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-meta{
+  margin-top:48px;
+  display:flex;
+  gap:32px;
+  flex-wrap:wrap;
+  padding-top:32px;
+  border-top:1px solid var(--line);
+}
+.hero-meta-item .label{
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.14em;
+  color:var(--ink-soft);
+  margin-bottom:4px;
+}
+.hero-meta-item .value{
+  font-family:'Fraunces',serif;
+  font-size:24px;
+  font-weight:500;
+  color:var(--ink);
+}
+
+/* Phone mockup */
+.hero-right{
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.phone-frame{
+  position:relative;
+  width:320px;
+  height:640px;
+  background:var(--ink);
+  border-radius:44px;
+  padding:10px;
+  box-shadow:
+    0 50px 100px -20px rgba(26,37,32,0.35),
+    0 30px 60px -30px rgba(26,37,32,0.3),
+    inset 0 0 0 1.5px rgba(255,255,255,0.04);
+  transform:rotate(-3deg);
+}
+.phone-screen{
+  width:100%;
+  height:100%;
+  background:var(--cream);
+  border-radius:34px;
+  overflow:hidden;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+}
+.phone-notch{
+  position:absolute;
+  top:0;left:50%;
+  transform:translateX(-50%);
+  width:110px;
+  height:28px;
+  background:var(--ink);
+  border-radius:0 0 18px 18px;
+  z-index:3;
+}
+.phone-status{
+  padding:14px 24px 8px;
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+  font-weight:600;
+  color:var(--ink);
+}
+.phone-content{
+  flex:1;
+  padding:18px 22px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.phone-search{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:11px 14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:13px;
+  color:var(--ink-soft);
+}
+.scan-card{
+  background:white;
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 4px 24px -8px rgba(26,37,32,0.12);
+  border:1px solid var(--line);
+}
+.scan-card .label-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+}
+.scan-card .item-name{
+  font-family:'Fraunces',serif;
+  font-size:22px;
+  font-weight:600;
+  letter-spacing:-0.01em;
+  margin-bottom:2px;
+}
+.scan-card .item-type{
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.12em;
+  color:var(--ink-soft);
+  margin-bottom:14px;
+}
+.status-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:600;
+  background:rgba(47,74,58,0.12);
+  color:var(--forest);
+}
+.status-pill .dot-sm{width:6px;height:6px;border-radius:50%;background:var(--forest)}
+.steps-mini{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.step-mini{
+  display:flex;
+  gap:10px;
+  font-size:12px;
+  color:var(--ink-soft);
+  align-items:flex-start;
+}
+.step-num{
+  flex-shrink:0;
+  width:18px;height:18px;
+  border-radius:50%;
+  background:var(--ink);
+  color:var(--cream);
+  font-size:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:600;
+  font-family:'Fraunces',serif;
+}
+.nearest-card{
+  background:var(--forest-deep);
+  color:var(--cream);
+  padding:16px;
+  border-radius:18px;
+}
+.nearest-card .heading{
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.14em;
+  opacity:0.7;
+  margin-bottom:8px;
+}
+.nearest-card .place{
+  font-family:'Fraunces',serif;
+  font-size:17px;
+  font-weight:500;
+  margin-bottom:2px;
+}
+.nearest-card .meta{font-size:11px;opacity:0.7}
+.nearest-card .pickup{
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid rgba(242,234,216,0.18);
+  font-size:11px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.pickup-btn{
+  background:var(--terracotta);
+  color:white;
+  padding:4px 10px;
+  border-radius:999px;
+  font-weight:600;
+  font-size:10px;
+}
+
+/* Decorative type behind phone */
+.deco-type{
+  position:absolute;
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:240px;
+  color:var(--terracotta);
+  opacity:0.08;
+  pointer-events:none;
+  z-index:0;
+  letter-spacing:-0.04em;
+  line-height:1;
+  user-select:none;
+}
+.deco-type.tl{top:-40px;left:-60px}
+.deco-type.br{bottom:-30px;right:-40px;font-size:180px}
+
+/* Stats strip */
+.stats{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:var(--cream-deep);
+  padding:48px 0;
+}
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:48px;
+}
+.stat-item{position:relative;padding-left:20px;border-left:2px solid var(--terracotta)}
+.stat-value{
+  font-family:'Fraunces',serif;
+  font-size:54px;
+  font-weight:500;
+  letter-spacing:-0.03em;
+  line-height:1;
+  color:var(--ink);
+  margin-bottom:8px;
+}
+.stat-value .unit{font-size:24px;color:var(--ink-soft);font-weight:400}
+.stat-label{
+  font-size:13px;
+  line-height:1.4;
+  color:var(--ink-soft);
+  max-width:200px;
+}
+
+/* Section */
+section{padding:120px 0;position:relative}
+.section-head{
+  display:grid;
+  grid-template-columns:1fr 1.5fr;
+  gap:80px;
+  margin-bottom:72px;
+  align-items:end;
+}
+.section-head .eyebrow{margin-bottom:16px}
+.section-head h2{
+  font-size:clamp(40px,5.5vw,72px);
+  font-weight:400;
+  max-width:600px;
+}
+.section-head h2 .italic{font-style:italic;color:var(--terracotta);font-weight:300}
+.section-head .intro{
+  color:var(--ink-soft);
+  font-size:17px;
+  line-height:1.6;
+}
+
+/* How it works */
+.how{background:var(--cream)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.step{
+  background:var(--cream);
+  padding:48px 40px;
+  position:relative;
+  transition:background .3s ease;
+}
+.step:hover{background:var(--cream-deep)}
+.step-number{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:96px;
+  color:var(--terracotta);
+  line-height:1;
+  margin-bottom:24px;
+  letter-spacing:-0.04em;
+}
+.step h3{
+  font-size:28px;
+  margin-bottom:14px;
+  font-weight:500;
+}
+.step p{
+  color:var(--ink-soft);
+  font-size:15px;
+  line-height:1.6;
+  max-width:280px;
+}
+.step-icon{
+  position:absolute;
+  top:48px;right:40px;
+  width:32px;height:32px;
+  color:var(--ink);
+  opacity:0.5;
+}
+
+/* What you can recycle */
+.recycle{
+  background:var(--forest-deep);
+  color:var(--cream);
+}
+.recycle .eyebrow{color:var(--ochre)}
+.recycle .section-head h2 .italic{color:var(--ochre)}
+.recycle .intro{color:rgba(242,234,216,0.7)}
+.recycle .section-head h2{color:var(--cream)}
+
+.tabs{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:48px;
+  padding-bottom:24px;
+  border-bottom:1px solid rgba(242,234,216,0.15);
+}
+.tab{
+  padding:10px 18px;
+  border-radius:999px;
+  background:transparent;
+  color:var(--cream);
+  border:1px solid rgba(242,234,216,0.25);
+  font-size:13px;
+  font-weight:500;
+  cursor:pointer;
+  font-family:'Manrope',sans-serif;
+  transition:all .2s ease;
+}
+.tab:hover{background:rgba(242,234,216,0.08)}
+.tab.active{background:var(--ochre);color:var(--ink);border-color:var(--ochre)}
+
+.items-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+}
+.item-card{
+  background:rgba(242,234,216,0.04);
+  border:1px solid rgba(242,234,216,0.12);
+  border-radius:18px;
+  padding:28px 24px;
+  transition:all .3s ease;
+  cursor:pointer;
+}
+.item-card:hover{
+  background:rgba(242,234,216,0.08);
+  transform:translateY(-3px);
+  border-color:rgba(242,234,216,0.25);
+}
+.item-icon{
+  width:48px;height:48px;
+  border-radius:12px;
+  background:rgba(216,155,58,0.15);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--ochre);
+  margin-bottom:20px;
+}
+.item-card h4{
+  font-size:20px;
+  color:var(--cream);
+  margin-bottom:6px;
+  font-weight:500;
+}
+.item-card .status{
+  font-size:12px;
+  color:var(--ochre);
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  font-weight:600;
+  margin-bottom:12px;
+}
+.item-card .status.no{color:#E27A5C}
+.item-card .status.maybe{color:#D89B3A}
+.item-card p{
+  font-size:13px;
+  color:rgba(242,234,216,0.65);
+  line-height:1.55;
+}
+
+/* Map preview */
+.map{position:relative;overflow:hidden}
+.map-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:64px;
+  align-items:center;
+}
+.map-visual{
+  position:relative;
+  aspect-ratio:1;
+  background:var(--cream-deep);
+  border-radius:24px;
+  overflow:hidden;
+  border:1px solid var(--line);
+}
+.map-visual svg{width:100%;height:100%;display:block}
+.pin{
+  position:absolute;
+  width:36px;height:36px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transform:translate(-50%,-100%);
+  animation:bounce 3s ease-in-out infinite;
+}
+.pin svg{width:100%;height:100%;color:var(--terracotta);filter:drop-shadow(0 4px 8px rgba(196,77,46,0.3))}
+.pin.p1{top:32%;left:38%;animation-delay:0s}
+.pin.p2{top:52%;left:58%;animation-delay:0.5s}
+.pin.p3{top:42%;left:72%;animation-delay:1s}
+.pin.p4{top:68%;left:42%;animation-delay:1.5s}
+.pin.p5{top:24%;left:62%;animation-delay:2s}
+@keyframes bounce{
+  0%,100%{transform:translate(-50%,-100%)}
+  50%{transform:translate(-50%,calc(-100% - 6px))}
+}
+
+.collectors-list{display:flex;flex-direction:column;gap:14px}
+.collector{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 24px;
+  background:var(--cream-deep);
+  border:1px solid var(--line);
+  border-radius:14px;
+  transition:all .25s ease;
+  cursor:pointer;
+}
+.collector:hover{background:white;border-color:var(--line-strong);transform:translateX(4px)}
+.collector-info h5{
+  font-family:'Fraunces',serif;
+  font-size:18px;
+  font-weight:500;
+  margin-bottom:2px;
+}
+.collector-info .meta{
+  font-size:12px;
+  color:var(--ink-soft);
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.collector-info .meta .sep{opacity:0.5}
+.collector .distance{
+  font-family:'Fraunces',serif;
+  font-size:20px;
+  font-weight:500;
+  color:var(--terracotta);
+}
+.collector .distance .unit{font-size:13px;color:var(--ink-soft);font-weight:400;font-family:'Manrope',sans-serif}
+
+/* Built for Kenya editorial */
+.editorial{
+  background:var(--cream-deep);
+  padding:140px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.editorial-inner{
+  display:grid;
+  grid-template-columns:1fr 1.6fr;
+  gap:80px;
+  align-items:start;
+}
+.editorial-side .eyebrow{margin-bottom:20px}
+.editorial-side .label{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-size:18px;
+  color:var(--ink-soft);
+  font-weight:300;
+}
+.editorial-side .signature{
+  margin-top:32px;
+  padding-top:24px;
+  border-top:1px solid var(--line);
+}
+.editorial-side .signature .name{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-size:24px;
+  margin-bottom:4px;
+}
+.editorial-side .signature .role{
+  font-size:13px;
+  color:var(--ink-soft);
+}
+.editorial-text{
+  font-family:'Fraunces',serif;
+  font-size:clamp(24px,2.6vw,34px);
+  line-height:1.3;
+  font-weight:400;
+  color:var(--ink);
+  letter-spacing:-0.015em;
+}
+.editorial-text p{margin-bottom:24px}
+.editorial-text p:last-child{margin-bottom:0}
+.editorial-text em{color:var(--terracotta);font-weight:300}
+.editorial-text .drop{
+  font-family:'Fraunces',serif;
+  font-size:88px;
+  float:left;
+  line-height:0.85;
+  font-weight:300;
+  color:var(--terracotta);
+  margin-right:14px;
+  margin-top:8px;
+  font-style:italic;
+}
+
+/* Waitlist */
+.waitlist{
+  background:var(--ink);
+  color:var(--cream);
+  position:relative;
+  overflow:hidden;
+}
+.waitlist::after{
+  content:'taka.';
+  position:absolute;
+  bottom:-80px;right:-30px;
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:380px;
+  color:var(--cream);
+  opacity:0.05;
+  pointer-events:none;
+  user-select:none;
+  letter-spacing:-0.04em;
+}
+.waitlist-inner{
+  max-width:720px;
+  margin:0 auto;
+  text-align:center;
+  position:relative;
+  z-index:1;
+}
+.waitlist .eyebrow{color:var(--ochre);margin-bottom:24px;justify-content:center;display:inline-flex}
+.waitlist h2{
+  font-size:clamp(44px,6vw,80px);
+  font-weight:400;
+  margin-bottom:24px;
+  color:var(--cream);
+}
+.waitlist h2 .italic{font-style:italic;color:var(--ochre);font-weight:300}
+.waitlist p.lede{
+  color:rgba(242,234,216,0.7);
+  font-size:18px;
+  max-width:520px;
+  margin:0 auto 48px;
+  line-height:1.55;
+}
+.form-row{
+  display:flex;
+  gap:8px;
+  max-width:480px;
+  margin:0 auto;
+  padding:6px;
+  background:rgba(242,234,216,0.08);
+  border:1px solid rgba(242,234,216,0.15);
+  border-radius:999px;
+}
+.form-row input{
+  flex:1;
+  background:transparent;
+  border:none;
+  color:var(--cream);
+  font-family:'Manrope',sans-serif;
+  font-size:15px;
+  padding:12px 18px;
+  outline:none;
+}
+.form-row input::placeholder{color:rgba(242,234,216,0.4)}
+.form-row button{
+  background:var(--terracotta);
+  color:white;
+  border:none;
+  padding:12px 22px;
+  border-radius:999px;
+  font-weight:600;
+  font-size:14px;
+  cursor:pointer;
+  font-family:'Manrope',sans-serif;
+  transition:all .25s ease;
+}
+.form-row button:hover{background:var(--ochre);color:var(--ink)}
+.waitlist-meta{
+  margin-top:32px;
+  font-size:13px;
+  color:rgba(242,234,216,0.5);
+}
+.waitlist-meta strong{color:var(--ochre);font-weight:600}
+
+/* Footer */
+footer{
+  background:var(--ink);
+  color:var(--cream);
+  padding:80px 0 40px;
+  border-top:1px solid rgba(242,234,216,0.08);
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr 1fr;
+  gap:48px;
+  margin-bottom:64px;
+}
+.footer-brand .logo{color:var(--cream);font-size:30px;margin-bottom:18px;display:inline-flex}
+.footer-brand p{
+  color:rgba(242,234,216,0.6);
+  font-size:14px;
+  line-height:1.6;
+  max-width:300px;
+}
+.footer-col h5{
+  font-family:'Manrope',sans-serif;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.18em;
+  font-weight:600;
+  color:var(--ochre);
+  margin-bottom:20px;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col a{
+  color:rgba(242,234,216,0.7);
+  text-decoration:none;
+  font-size:14px;
+  transition:color .2s ease;
+}
+.footer-col a:hover{color:var(--cream)}
+.footer-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-top:32px;
+  border-top:1px solid rgba(242,234,216,0.12);
+  font-size:12px;
+  color:rgba(242,234,216,0.5);
+}
+.footer-bottom .made{font-family:'Fraunces',serif;font-style:italic}
+.footer-bottom .made span{color:var(--terracotta)}
+
+/* Responsive */
+@media (max-width:960px){
+  .hero-grid,.section-head,.editorial-inner,.map-grid{grid-template-columns:1fr;gap:48px}
+  .steps,.items-grid,.stats-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .hero-right{order:-1;margin-top:-20px}
+  .phone-frame{width:260px;height:520px}
+  .deco-type{display:none}
+}
+@media (max-width:560px){
+  .wrap{padding:0 20px}
+  .nav-inner{padding:14px 20px}
+  .stats-grid,.steps,.items-grid,.footer-grid{grid-template-columns:1fr}
+  .stat-value{font-size:44px}
+  section{padding:80px 0}
+  .form-row{flex-direction:column;border-radius:24px}
+  .form-row button{width:100%}
+  .editorial{padding:80px 0}
+}
+
+/* Reveal animation */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">Taka<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#what">What to recycle</a>
+      <a href="#map">Drop-off map</a>
+      <a href="#manifesto">Why now</a>
+    </div>
+    <a href="#waitlist" class="btn btn-primary">Join the waitlist <span class="arrow">→</span></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <span class="pulse"></span>
+          <span style="font-size:12px;font-weight:600;letter-spacing:0.08em">Launching in Nairobi · Q3 2026</span>
+        </div>
+        <h1>
+          Recycling<br>
+          in Kenya, <span class="italic">finally</span><br>
+          <span class="underline">made obvious.</span>
+        </h1>
+        <p class="lede">
+          Point your camera at any household item. Taka tells you instantly whether it can be recycled, how to prep it, and where the nearest collector is — including pickup, on demand.
+        </p>
+        <div class="hero-cta">
+          <a href="#waitlist" class="btn btn-primary">Join the waitlist <span class="arrow">→</span></a>
+          <a href="#how" class="btn btn-outline">See how it works</a>
+        </div>
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <div class="label">Items in database</div>
+            <div class="value">2,400+</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="label">Verified collectors</div>
+            <div class="value">87</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="label">Counties covered</div>
+            <div class="value">Nairobi, Kiambu</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <span class="deco-type tl">re</span>
+        <span class="deco-type br">cycle</span>
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+            <div class="phone-status">
+              <span>9:41</span>
+              <span>● ● ●</span>
+            </div>
+            <div class="phone-content">
+              <div class="phone-search">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                Scan or search an item…
+              </div>
+              <div class="scan-card">
+                <div class="label-row">
+                  <div>
+                    <div class="item-name">500ml PET bottle</div>
+                    <div class="item-type">Plastic · Type 1</div>
+                  </div>
+                  <span class="status-pill"><span class="dot-sm"></span>Recyclable</span>
+                </div>
+                <div class="steps-mini">
+                  <div class="step-mini"><span class="step-num">1</span><span>Rinse and remove the label</span></div>
+                  <div class="step-mini"><span class="step-num">2</span><span>Crush flat to save space</span></div>
+                  <div class="step-mini"><span class="step-num">3</span><span>Drop at any PETCO bin</span></div>
+                </div>
+              </div>
+              <div class="nearest-card">
+                <div class="heading">Nearest drop-off</div>
+                <div class="place">Carrefour, Two Rivers</div>
+                <div class="meta">PET, HDPE, paper · Open until 10pm</div>
+                <div class="pickup">
+                  <span style="opacity:0.7">1.2 km away</span>
+                  <span class="pickup-btn">Request pickup</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" style="padding:64px 0">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-value">2,400<span class="unit"> t</span></div>
+        <div class="stat-label">of waste Nairobi generates every day</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">~8<span class="unit">%</span></div>
+        <div class="stat-label">of plastic waste in Kenya is actually recycled</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">2024</div>
+        <div class="stat-label">EPR Regulations now require producers to fund recovery</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">1<span class="unit"> app</span></div>
+        <div class="stat-label">to close the gap between household and collector</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">How it works</div>
+        <h2>Three steps. <span class="italic">No guesswork.</span></h2>
+      </div>
+      <div class="intro">
+        Most people in Nairobi want to recycle. They just don't know what counts, how to prep it, or who picks it up. Taka removes every step of friction between intention and action.
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">i</div>
+        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 6V4h8v2"/></svg>
+        <h3>Scan or search</h3>
+        <p>Point your camera at any household item or type its name. Taka identifies the material in seconds — PET bottle, foil pouch, broken charger, anything.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">ii</div>
+        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+        <h3>See the verdict</h3>
+        <p>Get a plain-language answer: can this be recycled, how to prep it, and what it becomes. Sourced from real local collectors, not foreign rules of thumb.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">iii</div>
+        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <h3>Drop or request pickup</h3>
+        <p>Find the nearest verified drop-off on the map, or book a doorstep pickup with a trusted local collector — same day in most Nairobi neighbourhoods.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU CAN RECYCLE -->
+<section id="what" class="recycle">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">What's in your bin</div>
+        <h2>Every item, <span class="italic">decoded.</span></h2>
+      </div>
+      <div class="intro">
+        Our database covers 2,400+ household items found in Kenyan homes — verified with local collectors, updated monthly. A glimpse of what's inside.
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-cat="plastic">Plastic</button>
+      <button class="tab" data-cat="paper">Paper &amp; card</button>
+      <button class="tab" data-cat="metal">Metal &amp; glass</button>
+      <button class="tab" data-cat="organic">Organic</button>
+      <button class="tab" data-cat="ewaste">E-waste</button>
+    </div>
+
+    <div class="items-grid" id="items"></div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section id="map" class="map">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Find a collector</div>
+        <h2>87 verified drop-offs. <span class="italic">More every week.</span></h2>
+      </div>
+      <div class="intro">
+        Mr. Green Africa, TakaTaka Solutions, PETCO bins, supermarket collection points, neighbourhood waste champions — all in one map. Live hours. Real distances.
+      </div>
+    </div>
+    <div class="map-grid">
+      <div class="map-visual">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(26,37,32,0.06)" stroke-width="1"/>
+            </pattern>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(216,155,58,0.15)"/>
+              <stop offset="100%" stop-color="rgba(216,155,58,0)"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="400" fill="#E8DFC8"/>
+          <rect width="400" height="400" fill="url(#grid)"/>
+          <circle cx="200" cy="200" r="150" fill="url(#glow)"/>
+          <!-- roads -->
+          <path d="M 0 180 Q 100 160 200 200 T 400 220" stroke="rgba(26,37,32,0.18)" stroke-width="2" fill="none"/>
+          <path d="M 0 280 Q 150 250 250 300 T 400 290" stroke="rgba(26,37,32,0.12)" stroke-width="1.5" fill="none"/>
+          <path d="M 180 0 Q 200 100 220 200 T 240 400" stroke="rgba(26,37,32,0.14)" stroke-width="1.5" fill="none"/>
+          <path d="M 80 0 Q 120 150 100 300 T 60 400" stroke="rgba(26,37,32,0.1)" stroke-width="1" fill="none"/>
+          <!-- areas -->
+          <text x="60" y="100" font-family="Fraunces" font-style="italic" font-size="13" fill="rgba(26,37,32,0.4)">Westlands</text>
+          <text x="220" y="80" font-family="Fraunces" font-style="italic" font-size="13" fill="rgba(26,37,32,0.4)">Kileleshwa</text>
+          <text x="260" y="340" font-family="Fraunces" font-style="italic" font-size="13" fill="rgba(26,37,32,0.4)">Karen</text>
+          <text x="50" y="350" font-family="Fraunces" font-style="italic" font-size="13" fill="rgba(26,37,32,0.4)">CBD</text>
+        </svg>
+        <div class="pin p1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="white"/></svg></div>
+        <div class="pin p2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="white"/></svg></div>
+        <div class="pin p3"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="white"/></svg></div>
+        <div class="pin p4"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="white"/></svg></div>
+        <div class="pin p5"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="white"/></svg></div>
+      </div>
+      <div class="collectors-list">
+        <div class="collector">
+          <div class="collector-info">
+            <h5>Mr. Green Africa · Westlands</h5>
+            <div class="meta">PET, HDPE, paper <span class="sep">·</span> Open 8am–6pm</div>
+          </div>
+          <div class="distance">0.8<span class="unit"> km</span></div>
+        </div>
+        <div class="collector">
+          <div class="collector-info">
+            <h5>TakaTaka Solutions · Kilimani</h5>
+            <div class="meta">Mixed dry, organic <span class="sep">·</span> Pickup available</div>
+          </div>
+          <div class="distance">1.4<span class="unit"> km</span></div>
+        </div>
+        <div class="collector">
+          <div class="collector-info">
+            <h5>PETCO Bin · Carrefour Two Rivers</h5>
+            <div class="meta">PET only <span class="sep">·</span> Open until 10pm</div>
+          </div>
+          <div class="distance">2.1<span class="unit"> km</span></div>
+        </div>
+        <div class="collector">
+          <div class="collector-info">
+            <h5>WEEE Centre · Industrial Area</h5>
+            <div class="meta">E-waste, batteries <span class="sep">·</span> By appointment</div>
+          </div>
+          <div class="distance">4.7<span class="unit"> km</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDITORIAL -->
+<section id="manifesto" class="editorial">
+  <div class="wrap">
+    <div class="editorial-inner">
+      <div class="editorial-side">
+        <div class="eyebrow">A note from the team</div>
+        <div class="label">On why we're building this, and why now.</div>
+        <div class="signature">
+          <div class="name">Ken Eugene</div>
+          <div class="role">Founder · Nairobi</div>
+        </div>
+      </div>
+      <div class="editorial-text">
+        <p><span class="drop">M</span>ost Kenyans I know want to do the right thing with their waste. They just don't know what counts as recyclable, can't tell PET from polypropylene, and have no reliable way to reach a collector. So everything goes in the same bag — and the same bag goes to Dandora.</p>
+        <p>Meanwhile, collectors like <em>Mr. Green Africa, TakaTaka, and hundreds of mukokoteni operators</em> are starving for clean, sorted material. The pipes exist. The households exist. There's just no connection between them.</p>
+        <p>That's what Taka is. Not a campaign. Not a content app. A working pipe — from the kitchen counter to the recycler — that finally makes the obvious thing easy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section id="waitlist" class="waitlist">
+  <div class="wrap">
+    <div class="waitlist-inner">
+      <div class="eyebrow">Be one of the first 1,000</div>
+      <h2>Join the <span class="italic">waitlist.</span></h2>
+      <p class="lede">Early users get free pickup credits for life and help shape what we build. We launch in Nairobi first, then Kiambu, then beyond.</p>
+      <div class="form-row">
+        <input type="email" placeholder="your@email.com" aria-label="Email"/>
+        <button>Reserve my spot →</button>
+      </div>
+      <div class="waitlist-meta">
+        <strong>423 people</strong> joined this week. No spam, ever.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">Taka<span class="dot">.</span></a>
+        <p>A Nairobi-built app that closes the loop between Kenyan households and the country's recyclers. Made in Tatu.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#what">Materials database</a></li>
+          <li><a href="#map">Drop-off map</a></li>
+          <li><a href="#">Pickup service</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Partners</h5>
+        <ul>
+          <li><a href="#">For collectors</a></li>
+          <li><a href="#">For producers (EPR)</a></li>
+          <li><a href="#">For schools</a></li>
+          <li><a href="#">For estates</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#manifesto">Why now</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Taka. All rights reserved.</div>
+      <div class="made">Made in <span>Nairobi</span>, for Kenya.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Item database for tabs
+const items = {
+  plastic: [
+    {name:'PET bottle', status:'Recyclable', cls:'', desc:'Rinse, remove cap and label, crush flat. PETCO bins everywhere.'},
+    {name:'HDPE jerry can', status:'Recyclable', cls:'', desc:'Rinse twice if it held chemicals. Most collectors accept.'},
+    {name:'Plastic bag', status:'Banned', cls:'no', desc:'Banned in Kenya since 2017. Reuse what you have, then bin.'},
+    {name:'Foil pouch (juice/biscuit)', status:'Hard to recycle', cls:'maybe', desc:'Mixed materials. A few specialist collectors only.'},
+  ],
+  paper: [
+    {name:'Cardboard box', status:'Recyclable', cls:'', desc:'Flatten, keep dry. Mukokoteni operators buy this by weight.'},
+    {name:'Newspaper', status:'Recyclable', cls:'', desc:'Bundle and tie. Pulp value, ~10 KSh per kg.'},
+    {name:'Tetra Pak', status:'Hard to recycle', cls:'maybe', desc:'Aluminium-lined. Only Mr. Green and a few others.'},
+    {name:'Receipt (thermal)', status:'Not recyclable', cls:'no', desc:'BPA coating contaminates pulp. Bin it.'},
+  ],
+  metal: [
+    {name:'Aluminium can', status:'Highly valuable', cls:'', desc:'Rinse, crush. ~60 KSh per kg — collectors love these.'},
+    {name:'Glass bottle (beer)', status:'Returnable', cls:'', desc:'Take back to dukas for deposit. Don\'t throw in the bin.'},
+    {name:'Tin can (tomato)', status:'Recyclable', cls:'', desc:'Rinse, remove paper label. Scrap metal collectors accept.'},
+    {name:'Broken glass', status:'Special handling', cls:'maybe', desc:'Wrap in newspaper, mark "GLASS". Some collectors only.'},
+  ],
+  organic: [
+    {name:'Vegetable peels', status:'Compostable', cls:'', desc:'Start a small bokashi or trench compost. Skip meat/dairy.'},
+    {name:'Coffee grounds', status:'Compostable', cls:'', desc:'Excellent for gardens. Many cafés give these away free.'},
+    {name:'Eggshells', status:'Compostable', cls:'', desc:'Crush first. Slow to break down but rich in calcium.'},
+    {name:'Cooking oil (used)', status:'Special handling', cls:'maybe', desc:'Never down the drain. A few biodiesel collectors take it.'},
+  ],
+  ewaste: [
+    {name:'Old phone', status:'WEEE Centre', cls:'', desc:'Wipe data first. Drop at WEEE Centre, Industrial Area — free.'},
+    {name:'Phone charger', status:'WEEE Centre', cls:'', desc:'Even broken ones. Copper inside is valuable.'},
+    {name:'Battery (AA, AAA)', status:'Special handling', cls:'maybe', desc:'Never bin. Safaricom shops collect — ask at the counter.'},
+    {name:'Old laptop', status:'WEEE Centre', cls:'', desc:'Some collectors pay for working units. Wipe drive first.'},
+  ]
+};
+
+const grid = document.getElementById('items');
+function render(cat){
+  grid.innerHTML = items[cat].map(it => `
+    <div class="item-card">
+      <div class="item-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 6h18M5 6l1.5 14a2 2 0 002 2h7a2 2 0 002-2L19 6M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/>
+        </svg>
+      </div>
+      <h4>${it.name}</h4>
+      <div class="status ${it.cls}">${it.status}</div>
+      <p>${it.desc}</p>
+    </div>
+  `).join('');
+}
+render('plastic');
+
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    render(t.dataset.cat);
+  });
+});
+
+// Reveal on scroll
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+}, {threshold:0.1});
+document.querySelectorAll('section').forEach(s => {
+  s.classList.add('reveal');
+  io.observe(s);
+});
+</script>
+</body>
+</html>
